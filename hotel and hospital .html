@@ -1,0 +1,1413 @@
+	
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Heritage - Hotel & Hospital Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+    --primary: #2a2a72;      /* Deep indigo – elegant */
+    --secondary: #1b1b2f;    /* Dark navy – professional depth */
+    --gold: #f4c542;         /* Warm gold – highlight accent */
+    --cream: #fdf6e3;        /* Light cream – background contrast */
+    --dark: #3c3c54;         /* Muted dark gray – text */
+    --medical: #00a86b;      /* Emerald green – secondary accent */
+}
+
+/* Body */
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background: var(--cream);
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background: linear-gradient(to bottom, var(--secondary), var(--primary));
+    color: var(--cream);
+    padding: 0.5rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border-bottom: 3px solid var(--gold);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.logo-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    padding: 5px;
+    flex-shrink: 0;
+    display: block;
+    animation: spin 8s linear infinite; /* slow continuous rotation */
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo-text h1 {
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.logo-text p {
+    font-size: 0.9rem;
+    color: var(--cream);
+    font-style: italic;
+}
+
+/* Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--cream);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+}
+
+/* Hero Section */
+.hero {
+    margin-top: 100px;
+    background: linear-gradient(rgba(10, 6, 31, 0.8), rgba(11, 8, 42, 0.8)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232a2a72" width="1200" height="800"/><circle cx="200" cy="200" r="150" fill="%23f4c542" opacity="0.2"/><circle cx="1000" cy="600" r="200" fill="%23f4c542" opacity="0.2"/></svg>');
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+    padding: 2rem;
+    border-bottom: 5px solid var(--gold);
+}
+
+.hero-content h2 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    letter-spacing: 3px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: 3px solid var(--gold);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.btn-secondary {
+    background: var(--medical);
+    color: white;
+    border: 3px solid var(--medical);
+}
+
+.btn-secondary:hover {
+    background: transparent;
+    color: var(--medical);
+    border-color: var(--medical);
+    transform: translateY(-3px);
+}
+
+/* Section Styles */
+section {
+    padding: 4rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    border-bottom: 4px solid var(--gold);
+    padding-bottom: 1rem;
+    display: inline-block;
+    width: 100%;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--secondary);
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border: 3px solid var(--secondary);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    border-color: var(--gold);
+}
+
+.card-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    border-bottom: 3px solid var(--gold);
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.card-content h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.5rem;
+}
+
+.card-content p {
+    color: #0b0311;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.card-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.feature-badge {
+    background: var(--cream);
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 2px solid var(--secondary);
+    font-weight: 600;
+}
+
+.price {
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: bold;
+    margin: 1rem 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 100%;
+    padding: 3rem;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    border: 5px solid var(--gold);
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            color: var(--secondary);
+            font-style: italic;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--gold);
+            color: rgb(75, 22, 219);
+            transform: rotate(90deg);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 3px solid var(--secondary);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(218,165,32,0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, var(--medical), #3cb371);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-message h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message .booking-id {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        /* Database Viewer */
+        .database-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 8px rgba(195, 193, 193, 0.912);
+        }
+
+        .database-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            border: 2px solid var(--gold);
+        }
+
+        td {
+            padding: 0.8rem;
+            border: 2px solid var(--secondary);
+            background: white;
+        }
+
+        tr:nth-child(even) td {
+            background: var(--cream);
+        }
+
+        tr:hover td {
+            background: #ffe4b5;
+        }
+
+        .delete-btn {
+            background: #1b073f;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover {
+            background: hsl(270, 5%, 93%);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 8px rgba(238, 237, 239, 0.877);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, var(--dark), var(--primary));
+            color: var(--cream);
+            padding: 3rem 2rem;
+            border-top: 5px solid var(--gold);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gold);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+             <div class="logo">
+                <!-- Logo is in the images folder -->
+                <img src="images/logo.jpg" alt="Grand Heritage Logo" class="logo-image" onerror="this.style.display='none'; document.querySelector('.logo-icon-backup').style.display='block';">
+                
+                <!-- Backup icon if image doesn't load -->
+                <div class="logo-icon logo-icon-backup" style="display:none;">🏛️</div>
+                
+                <div class="logo-text">
+                    <h1>GRAND HERITAGE</h1>
+                    <p>Hotel & Medical Center</p>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#hotel">Hotel</a></li>
+                <li><a href="#hospital">Hospital</a></li>
+                <li><a href="#bookings">My Bookings</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            
+            <h2 style="font-family: 'Playfair Display', serif;">Welcome to Grand Heritage</h2>
+  <p style="font-family: 'Playfair Display', serif;">
+    Experience Traditional Luxury & Modern Healthcare Excellence
+  </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showSection('hotel')">🏨 Book Hotel Room</button>
+                <button class="btn btn-secondary" onclick="showSection('hospital')">⚕️ Book Appointment</button>
+            </div>
+        </div>
+    </section>
+
+
+
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>Home Page</title>
+</head>
+<body>
+  
+  
+    <!-- Hotel Section -->
+    <section id="hotel" style="display:none;">
+        <h2 class="section-title">🏨 Luxury Hotel Rooms</h2>
+        <p class="section-subtitle">Indulge in timeless elegance and comfort</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="hotelBookingsCount">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">250</div>
+                <div class="stat-label">Luxury Rooms</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.9★</div>
+                <div class="stat-label">Guest Rating</div>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-image">🛏️</div>
+                <div class="card-content">
+                    <h3>Deluxe Suite</h3>
+                    <p>Spacious suite with king-size bed, marble bathroom, and city view. Experience royal comfort with traditional décor.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">King Bed</span>
+                        <span class="feature-badge">City View</span>
+                        <span class="feature-badge">Free WiFi</span>
+                        <span class="feature-badge">Breakfast</span>
+                    </div>
+                    <div class="price">₹5,500/night</div>
+                    <button class="btn btn-primary" onclick="openBookingModal('Deluxe Suite', 5500)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">👑</div>
+                <div class="card-content">
+                    <h3>Royal Heritage Room</h3>
+                    <p>Authentic traditional architecture with modern amenities. Private balcony with garden view and premium services.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">Heritage</span>
+                        <span class="feature-badge">Balcony</span>
+                        <span class="feature-badge">Butler</span>
+                        <span class="feature-badge">Spa Access</span>
+                    </div>
+                    <div class="price">₹8,900/night</div>
+                    <button class="btn btn-primary" onclick="openBookingModal('Royal Heritage Room', 8900)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🌟</div>
+                <div class="card-content">
+                    <h3>Presidential Suite</h3>
+                    <p>Ultimate luxury with separate living room, dining area, and panoramic views. Perfect for special occasions.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">2 Bedrooms</span>
+                        <span class="feature-badge">Kitchen</span>
+                        <span class="feature-badge">Jacuzzi</span>
+                        <span class="feature-badge">Premium</span>
+                    </div>
+                    <div class="price">₹15,000/night</div>
+                    <button class="btn btn-primary" onclick="openBookingModal('Presidential Suite', 15000)">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Section -->
+    <section id="hospital" style="display:none;">
+        <h2 class="section-title">⚕️ Medical Services</h2>
+        <p class="section-subtitle">Your health is our priority - Expert care with compassion</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="hospitalAppointmentsCount">0</div>
+                <div class="stat-label">Appointments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Specialists</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Emergency</div>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-image">🫀</div>
+                <div class="card-content">
+                    <h3>Cardiology</h3>
+                    <p>Comprehensive cardiac care with advanced diagnostics. ECG, Echo, Stress tests, and specialist consultations.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">ECG</span>
+                        <span class="feature-badge">Echo</span>
+                        <span class="feature-badge">Expert Doctors</span>
+                    </div>
+                    <div class="price">₹1,200/consultation</div>
+                    <button class="btn btn-secondary" onclick="openAppointmentModal('Cardiology')">Book Appointment</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🧠</div>
+                <div class="card-content">
+                    <h3>Neurology</h3>
+                    <p>Expert neurological care for brain and nervous system disorders. MRI, CT scan, and specialized treatments.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">MRI</span>
+                        <span class="feature-badge">CT Scan</span>
+                        <span class="feature-badge">Specialists</span>
+                    </div>
+                    <div class="price">₹1,500/consultation</div>
+                    <button class="btn btn-secondary" onclick="openAppointmentModal('Neurology')">Book Appointment</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🦴</div>
+                <div class="card-content">
+                    <h3>Orthopedics</h3>
+                    <p>Complete bone and joint care with advanced surgical facilities. Sports injuries and rehabilitation services.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">X-Ray</span>
+                        <span class="feature-badge">Surgery</span>
+                        <span class="feature-badge">Physiotherapy</span>
+                    </div>
+                    <div class="price">₹1,000/consultation</div>
+                    <button class="btn btn-secondary" onclick="openAppointmentModal('Orthopedics')">Book Appointment</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">👶</div>
+                <div class="card-content">
+                    <h3>Pediatrics</h3>
+                    <p>Specialized child healthcare in a friendly environment. Vaccinations, growth monitoring, and child wellness.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">Vaccinations</span>
+                        <span class="feature-badge">Child Care</span>
+                        <span class="feature-badge">Friendly Staff</span>
+                    </div>
+                    <div class="price">₹800/consultation</div>
+                    <button class="btn btn-secondary" onclick="openAppointmentModal('Pediatrics')">Book Appointment</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🔬</div>
+                <div class="card-content">
+                    <h3>Diagnostics</h3>
+                    <p>State-of-the-art diagnostic center with all pathology tests. Blood tests, imaging, and health packages.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">Blood Tests</span>
+                        <span class="feature-badge">Imaging</span>
+                        <span class="feature-badge">Quick Reports</span>
+                    </div>
+                    <div class="price">₹500/test</div>
+                    <button class="btn btn-secondary" onclick="openAppointmentModal('Diagnostics')">Book Test</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">💉</div>
+                <div class="card-content">
+                    <h3>General Medicine</h3>
+                    <p>Routine checkups and common illness treatment. Experienced physicians for all age groups.</p>
+                    <div class="card-features">
+                        <span class="feature-badge">Checkups</span>
+                        <span class="feature-badge">Prescriptions</span>
+                        <span class="feature-badge">All Ages</span>
+                    </div>
+                    <div class="price">₹600/consultation</div>
+                    <button class="btn btn-secondary" onclick="openAppointmentModal('General Medicine')">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings Section -->
+    <section id="bookings" style="display:none;">
+        <h2 class="section-title">📋 My Bookings & Appointments</h2>
+        <p class="section-subtitle">View and manage all your bookings</p>
+
+        <div class="database-section">
+            <h3>🏨 Hotel Bookings Database</h3>
+            <table id="hotelBookingsTable">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Room Type</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Guests</th>
+                        <th>Total Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="hotelBookingsBody">
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding: 2rem;">No bookings yet. Book your first room!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="database-section">
+            <h3>⚕️ Hospital Appointments Database</h3>
+            <table id="hospitalAppointmentsTable">
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Contact</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="hospitalAppointmentsBody">
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding: 2rem;">No appointments yet. Book your first appointment!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">📞 Contact Us</h2>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📍 Address</h3>
+                <p>Grand Heritage Complex</p>
+                <p>123 Royal Avenue</p>
+                <p> Maharashtra 431203</p>
+            </div>
+            <div class="footer-section">
+                <h3>📞 Phone Numbers</h3>
+                <p>Hotel Reservations: +91 98765 43210</p>
+                <p>Hospital: +91 98765 43211</p>
+                <p>Emergency: 911 / 108</p>
+            </div>
+            <div class="footer-section">
+                <h3>📧 Email</h3>
+                <p>Hotel: hotel@grandheritage.com</p>
+                <p>Hospital: hospital@grandheritage.com</p>
+                <p>General: info@grandheritage.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>⏰ Working Hours</h3>
+                <p>Hotel: 24/7 Check-in</p>
+                <p>Hospital: 24/7 Emergency</p>
+                <p>OPD: 9:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotel Booking Modal -->
+    <div id="hotelBookingModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('hotelBookingModal')">×</button>
+            <div class="modal-header">
+                <h2>🏨 Book Your Room</h2>
+                <p id="selectedRoom"></p>
+            </div>
+            <div id="hotelBookingForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="hotelGuestName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="hotelEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" id="hotelPhone" required placeholder="+91 98765 43210">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Check-in Date *</label>
+                        <input type="date" id="hotelCheckin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check-out Date *</label>
+                        <input type="date" id="hotelCheckout" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Number of Guests *</label>
+                        <select id="hotelGuests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Room Type</label>
+                        <input type="text" id="hotelRoomType" readonly style="background:#f0f0f0;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea id="hotelRequests" rows="3" placeholder="Any special requirements..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 1.5rem; color: var(--gold);">Total Amount: ₹<span id="totalAmount">0</span></label>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="submitHotelBooking()">Confirm Booking</button>
+            </div>
+            <div id="hotelSuccessMessage" class="success-message">
+                <h3>✅ Booking Confirmed!</h3>
+                <p>Your room has been successfully booked.</p>
+                <div class="booking-id">Booking ID: <span id="hotelBookingId"></span></div>
+                <p>We've sent a confirmation email to your address.</p>
+                <button class="btn btn-primary" onclick="closeModal('hotelBookingModal'); showSection('bookings');">View My Bookings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Appointment Modal -->
+    <div id="hospitalAppointmentModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('hospitalAppointmentModal')">×</button>
+            <div class="modal-header">
+                <h2>⚕️ Book Appointment</h2>
+                <p id="selectedDepartment"></p>
+            </div>
+            <div id="hospitalAppointmentForm">
+                <div class="form-group">
+                    <label>Patient Name *</label>
+                    <input type="text" id="patientName" required placeholder="Enter patient name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age *</label>
+                        <input type="number" id="patientAge" required placeholder="Age" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact Number *</label>
+                        <input type="tel" id="patientPhone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="patientEmail" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Appointment Date *</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time *</label>
+                        <select id="appointmentTime" required>
+                            <option value="">Select Time</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" id="appointmentDepartment" readonly style="background:#f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label>Symptoms / Reason for Visit *</label>
+                    <textarea id="appointmentSymptoms" rows="3" required placeholder="Please describe your symptoms..."></textarea>
+                </div>
+                <button class="btn btn-secondary" style="width: 100%;" onclick="submitHospitalAppointment()">Confirm Appointment</button>
+            </div>
+            <div id="hospitalSuccessMessage" class="success-message">
+                <h3>✅ Appointment Booked!</h3>
+                <p>Your appointment has been successfully scheduled.</p>
+                <div class="booking-id">Appointment ID: <span id="appointmentId"></span></div>
+                <p>Please arrive 15 minutes before your scheduled time.</p>
+                <button class="btn btn-secondary" onclick="closeModal('hospitalAppointmentModal'); showSection('bookings');">View My Appointments</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Grand Heritage Hotel & Medical Center. All Rights Reserved.</p>
+            <p style="margin-top: 1rem;">Designed with tradition and built with technology</p>
+        </div>
+    </footer>
+
+    <script>
+        // Database simulation using JavaScript objects
+        let hotelBookings = [];
+        let hospitalAppointments = [];
+        let currentRoomPrice = 0;
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved data from memory
+            loadData();
+            
+            // Set date minimums
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => input.setAttribute('min', today));
+            
+            // Update counts
+            updateCounts();
+        });
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                if (section.id !== 'contact') {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Show selected section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.style.display = 'block';
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Hotel Booking Functions
+        function openBookingModal(roomType, price) {
+            currentRoomPrice = price;
+            document.getElementById('selectedRoom').textContent = roomType + ' - ₹' + price + '/night';
+            document.getElementById('hotelRoomType').value = roomType;
+            document.getElementById('hotelBookingModal').classList.add('active');
+            document.getElementById('hotelBookingForm').style.display = 'block';
+            document.getElementById('hotelSuccessMessage').style.display = 'none';
+            
+            // Add event listeners for date changes to calculate total
+            document.getElementById('hotelCheckin').addEventListener('change', calculateTotal);
+            document.getElementById('hotelCheckout').addEventListener('change', calculateTotal);
+        }
+
+        function calculateTotal() {
+            const checkin = new Date(document.getElementById('hotelCheckin').value);
+            const checkout = new Date(document.getElementById('hotelCheckout').value);
+            
+            if (checkin && checkout && checkout > checkin) {
+                const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+                const total = nights * currentRoomPrice;
+                document.getElementById('totalAmount').textContent = total;
+            } else {
+                document.getElementById('totalAmount').textContent = '0';
+            }
+        }
+
+        function submitHotelBooking() {
+            // Validate form
+            const name = document.getElementById('hotelGuestName').value.trim();
+            const email = document.getElementById('hotelEmail').value.trim();
+            const phone = document.getElementById('hotelPhone').value.trim();
+            const checkin = document.getElementById('hotelCheckin').value;
+            const checkout = document.getElementById('hotelCheckout').value;
+            const guests = document.getElementById('hotelGuests').value;
+            const roomType = document.getElementById('hotelRoomType').value;
+            const requests = document.getElementById('hotelRequests').value.trim();
+            const totalAmount = document.getElementById('totalAmount').textContent;
+
+            if (!name || !email || !phone || !checkin || !checkout) {
+                alert('Please fill all required fields!');
+                return;
+            }
+
+            // Validate dates
+            if (new Date(checkout) <= new Date(checkin)) {
+                alert('Check-out date must be after check-in date!');
+                return;
+            }
+
+            // Generate booking ID
+            const bookingId = 'HTL' + Date.now();
+
+            // Create booking object
+            const booking = {
+                id: bookingId,
+                name: name,
+                email: email,
+                phone: phone,
+                checkin: checkin,
+                checkout: checkout,
+                guests: guests,
+                roomType: roomType,
+                requests: requests,
+                totalAmount: totalAmount,
+                bookingDate: new Date().toLocaleString()
+            };
+
+            // Add to database
+            hotelBookings.push(booking);
+            saveData();
+
+            // Show success message
+            document.getElementById('hotelBookingForm').style.display = 'none';
+            document.getElementById('hotelSuccessMessage').classList.add('active');
+            document.getElementById('hotelBookingId').textContent = bookingId;
+
+            // Update table and counts
+            updateHotelBookingsTable();
+            updateCounts();
+
+            // Reset form
+            document.getElementById('hotelGuestName').value = '';
+            document.getElementById('hotelEmail').value = '';
+            document.getElementById('hotelPhone').value = '';
+            document.getElementById('hotelCheckin').value = '';
+            document.getElementById('hotelCheckout').value = '';
+            document.getElementById('hotelGuests').value = '1';
+            document.getElementById('hotelRequests').value = '';
+
+            console.log('Hotel Booking Saved:', booking);
+        }
+
+        // Hospital Appointment Functions
+        function openAppointmentModal(department) {
+            document.getElementById('selectedDepartment').textContent = department;
+            document.getElementById('appointmentDepartment').value = department;
+            document.getElementById('hospitalAppointmentModal').classList.add('active');
+            document.getElementById('hospitalAppointmentForm').style.display = 'block';
+            document.getElementById('hospitalSuccessMessage').style.display = 'none';
+        }
+
+        function submitHospitalAppointment() {
+            // Validate form
+            const name = document.getElementById('patientName').value.trim();
+            const age = document.getElementById('patientAge').value;
+            const gender = document.getElementById('patientGender').value;
+            const phone = document.getElementById('patientPhone').value.trim();
+            const email = document.getElementById('patientEmail').value.trim();
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            const department = document.getElementById('appointmentDepartment').value;
+            const symptoms = document.getElementById('appointmentSymptoms').value.trim();
+
+            if (!name || !age || !gender || !phone || !date || !time || !symptoms) {
+                alert('Please fill all required fields!');
+                return;
+            }
+
+            // Generate appointment ID
+            const appointmentId = 'APT' + Date.now();
+
+            // Create appointment object
+            const appointment = {
+                id: appointmentId,
+                name: name,
+                age: age,
+                gender: gender,
+                phone: phone,
+                email: email,
+                date: date,
+                time: time,
+                department: department,
+                symptoms: symptoms,
+                status: 'Scheduled',
+                bookingDate: new Date().toLocaleString()
+            };
+
+            // Add to database
+            hospitalAppointments.push(appointment);
+            saveData();
+
+            // Show success message
+            document.getElementById('hospitalAppointmentForm').style.display = 'none';
+            document.getElementById('hospitalSuccessMessage').classList.add('active');
+            document.getElementById('appointmentId').textContent = appointmentId;
+
+            // Update table and counts
+            updateHospitalAppointmentsTable();
+            updateCounts();
+
+            // Reset form
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientAge').value = '';
+            document.getElementById('patientGender').value = '';
+            document.getElementById('patientPhone').value = '';
+            document.getElementById('patientEmail').value = '';
+            document.getElementById('appointmentDate').value = '';
+            document.getElementById('appointmentTime').value = '';
+            document.getElementById('appointmentSymptoms').value = '';
+
+            console.log('Hospital Appointment Saved:', appointment);
+        }
+
+        // Update Tables
+        function updateHotelBookingsTable() {
+            const tbody = document.getElementById('hotelBookingsBody');
+            
+            if (hotelBookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 2rem;">No bookings yet. Book your first room!</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            hotelBookings.forEach((booking, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${booking.id}</td>
+                    <td>${booking.name}</td>
+                    <td>${booking.roomType}</td>
+                    <td>${booking.checkin}</td>
+                    <td>${booking.checkout}</td>
+                    <td>${booking.guests}</td>
+                    <td>₹${booking.totalAmount}</td>
+                    <td><button class="delete-btn" onclick="deleteHotelBooking(${index})">Cancel</button></td>
+                `;
+            });
+        }
+
+        function updateHospitalAppointmentsTable() {
+            const tbody = document.getElementById('hospitalAppointmentsBody');
+            
+            if (hospitalAppointments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 2rem;">No appointments yet. Book your first appointment!</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            hospitalAppointments.forEach((appointment, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${appointment.id}</td>
+                    <td>${appointment.name}</td>
+                    <td>${appointment.department}</td>
+                    <td>${appointment.date}</td>
+                    <td>${appointment.time}</td>
+                    <td>${appointment.phone}</td>
+                    <td><span style="color: green; font-weight: bold;">${appointment.status}</span></td>
+                    <td><button class="delete-btn" onclick="deleteHospitalAppointment(${index})">Cancel</button></td>
+                `;
+            });
+        }
+
+        // Delete Functions
+        function deleteHotelBooking(index) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                hotelBookings.splice(index, 1);
+                saveData();
+                updateHotelBookingsTable();
+                updateCounts();
+            }
+        }
+
+        function deleteHospitalAppointment(index) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                hospitalAppointments.splice(index, 1);
+                saveData();
+                updateHospitalAppointmentsTable();
+                updateCounts();
+            }
+        }
+
+        // Update Counts
+        function updateCounts() {
+            document.getElementById('hotelBookingsCount').textContent = hotelBookings.length;
+            document.getElementById('hospitalAppointmentsCount').textContent = hospitalAppointments.length;
+        }
+
+        // Modal Functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Data Persistence (In-Memory Storage)
+        function saveData() {
+            // In a real application, this would save to a backend database
+            // For now, we keep data in memory during the session
+            console.log('Data saved to memory');
+            console.log('Hotel Bookings:', hotelBookings);
+            console.log('Hospital Appointments:', hospitalAppointments);
+        }
+
+        function loadData() {
+            // In a real application, this would load from a backend database
+            // For demonstration, we'll keep the arrays as initialized
+            updateHotelBookingsTable();
+            updateHospitalAppointmentsTable();
+            console.log('Data loaded from memory');
+        }
+
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                if (targetId === 'contact') {
+                    document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showSection(targetId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+	
